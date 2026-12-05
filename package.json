@@ -1,6 +1,6 @@
 {
   "name": "@sekrab/bin",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "description": "sekrab tasks shared amongst shut cricket and other libs",
   "main": "tasks/index.js",
   "bin": {
@@ -28,7 +28,7 @@
     "url": "https://github.com/ayyash/gulpbin/issues"
   },
   "homepage": "https://github.com/ayyash/gulpbin#readme",
-  "engines" : {
+  "engines": {
     "node": ">=16.7"
   }
 }
