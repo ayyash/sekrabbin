@@ -1,6 +1,8 @@
 import { IResource, Resource } from 'src/app/models/resource.model';
 import { EnumContentType, EnumRequestType } from 'src/app/utils/param.model';
 import { Config } from 'src/app/config';
+import { DataList, IList } from 'src/app/models/list.model';
+
 
 export interface I_Name_ extends IResource {
   custom?: any;
@@ -19,6 +21,12 @@ export class _Name_  {
     if (!data?.length) return [];
 		return data.map(_Name_.NewInstance);
 	}
+
+  static NewList(dataset: any): IList<I_Name_> {
+    const dl = new DataList<I_Name_>();
+    dl.mapper = _Name_.NewInstance;
+    return dl.NewDataList(dataset);
+  }
 
   static PrepPost(data: I_Name_): any {
 

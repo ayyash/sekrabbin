@@ -4,8 +4,9 @@ import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { EnumQueryType, EnumRequestType, EnumResourceType, IParam, Param } from 'src/app/utils/param.model';
-import { mapRecords, mapResponse } from 'src/app/models/response.model';
+import { mapList, mapResponse } from 'src/app/models/response.model';
 import {  I_Name_, _Name_, } from './_name_.model';
+import { IList } from 'src/app/models/list.model';
 
 
 @Injectable({providedIn: 'root'})
@@ -14,7 +15,7 @@ export class _Name_Service {
     private http =inject(HttpClient); 
     
     
-    Get_Name_s(options: IParam = {}): Observable<I_Name_[]> {
+    Get_Name_s(options: IParam = {}): Observable<IList<I_Name_>> {
       const _options: IParam = {
         type: EnumQueryType.search,
         forTypes: [EnumResourceType.content],
@@ -27,7 +28,7 @@ export class _Name_Service {
 
       return this.http.post(Config.API.resource.query, params).pipe(
         map(response => {
-          return _Name_.NewInstances(mapRecords(response));
+          return _Name_.NewList(mapList(response));
         })
       );
     }

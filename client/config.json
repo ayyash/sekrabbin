@@ -2,11 +2,10 @@
 	"prefix": "sh",
 	"assets": {
 		"shutPath": "./node_modules/shut/src/",
-		"srcPath": "./mockup/",
+		"srcPath": "./raw/",
 		"distPath": "./src/assets/",
 		"iconfontsPath": "./fontfiles/",
 		"cssFileName": "sh",
-		"isRtl": false,
 		"minifyPath": "./public/",
 		"browserslist": [
 			"defaults"

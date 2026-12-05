@@ -1,37 +1,30 @@
-### Gulp tasks
+### Sekrab and shut tasks
 
 This is a list of tasks used for multiple projects that I find handy, though they are only garnish to the projects that use them. Currently used in [Shut framework](https://npmjs.com/package/shut) and [Cricket starter](https://github.com/ayyash/cricket)
 
 1. To install
 
 ```
-npm install sekrab-gulpbin --save-dev
+npm install @sekrab/bin --save-dev
 ```
 
-2. Install `gulp` locally
-```
-npm install gulp --save-dev
-```
+> This package was previously published as `sekrab-gulpbin`, which ran on gulp. From 6.0.0 it is `@sekrab/bin`, and it runs on plain node, so gulp is no longer needed.
 
-3. Create `gulpfile.js` folder (or create `gulpfile.js` file)
-
-4. Add `config.json` [example config](client/config.json)
-
-5. Add `index.js` (or use the `gulpfile.js`) [example index](client/gulpfile.js)
+2. Add `config.json` [example config](client/config.json)
 
 Find in code, example client of those two files.
 
-## Gulp commands for Angular
+## Commands for Angular
 
-You can optionally use these instead of the angular cli packaged commands (or you can create files manually). here is a quick explanation of each command under ng.js, with the most useful at the top
+You can optionally use these instead of the angular cli packaged commands (or you can create files manually). here is a quick explanation of each command under angular.js, with the most useful at the top
 
 > general rule: name, and major name should start with uppercase letter: like Example, the file names and selectors generated are all lowercase
 
-> To know what each one generates, have a look under */gulpfile.js/angulartemplates* folder
+> To know what each one generates, have a look under */angulartemplates* folder
 
 ### Generate
 
-- `gulp component --name Example --major Container --ispartial false --isform false --standalone false --isdialog false`  
+- `npx sekrab component --name Example --major Container --ispartial false --isform false --standalone false --isdialog false`  
     **Useful and common** This task creates a component inside a folder indicated in *major* (could be a folder path like Container/SubContainer), with the name `example.component.ts`. The folder is placed under */app/components*
     
     If **ispartial** is set to true, the file name is `example.partial.ts` (and it specifies a selector `cr-example` ready to be used). This is a standalone component. 
@@ -55,19 +48,19 @@ You can optionally use these instead of the angular cli packaged commands (or yo
 	 Your job is to implement the component, and head to `src/app/app.routes.ts` (root routing module) to add the lazy loaded path to the new module or standalone route.
 
 
-- `gulp model --name Example`  
+- `npx sekrab model --name Example`  
     Creates an `example.model.ts` in */models* folder with a single property 'id', your job is to implement it.
 
-- `gulp service --name Example`  
+- `npx sekrab service --name Example`  
     Creates an `example.service.ts` in */services* folder with the basic get, post, delete, and put functions. The service is `providedIn: root`. Your job is to implement the service correctly and create an api mapping points in *config.ts*
 
-- `gulp fullService --name Example`  
+- `npx sekrab fullService --name Example`  
     **Useful but rare** In addition to the creating the model, and service and injecting them in their correct locations, it also creates an api config point in *config.ts*. Your job is to implement the service as requested. The service is ready to be injected in any component.
 
-- `gulp pipe --name Example`  
+- `npx sekrab pipe --name Example`  
     Create an `example.pipe.ts` as as standalone pipe. 
 
-- `gulp directive --name Example`   
+- `npx sekrab directive --name Example`   
     Create an `example.directive.ts` as a standalone directive. The selector of the directive is prefixed with configuration property: **prefix**.
 
 
@@ -76,16 +69,16 @@ You can optionally use these instead of the angular cli packaged commands (or yo
 
 To generate assets after changing less files (this is a very critical task, you should not modify styles unless 100% sure of what you're doing)
 
-- `gulp rawless`: prepares *src/assets/css/cr.css* and *cr.rtl.css*
-- `gulp watch`: does the same as rawless while watching sh.\*.less, ui.\*.less and rtl.\*.less in *mockups* less folder (change in config)
-- `gulp icons`: this takes files from the icomoon generated files and copies them in */dummy* folder in preparetion to generate icons, then generates icons produced by icomoon tool in `dummy/iconset.html` and in `mockup/less/ui.icons.less`, run `gulp rawless` afterwords to generate the css files. Browse to `localhost/~projectname/mockup/dummy/iconset.html` to see a list of icons generated. 
-- `gulp critical`: generates four files: `cr.general.css` and `cr.critical.css`, `cr.general.rtl.css` and `cr.critical.rtl.css` into `assets` folder (in addition to the cr.css and cr.rtl.css). The general files are injected through `angular.json` into html, the critical files are added to html header (they are referenced in `placeholder.html`). This is to downsize the initial style file, and have better performance. The rules of which what gets placed in critical is very basic, any group of styles in any `mockup/less/*.less` file wrapped inside `/* CRITICAL BEGIN */` and `/* CRITICAL END */`. 
+- `npx shut rawless`: prepares *src/assets/css/cr.css* 
+- `npx shut watch`: does the same as rawless while watching sh.\*.less, ui.\*.less  in *mockups* less folder (change in config)
+- `npx shut icons`: this takes files from the icomoon generated files and copies them in */dummy* folder in preparetion to generate icons, then generates icons produced by icomoon tool in `dummy/iconset.html` and in `mockup/less/ui.icons.less`, run `npx shut rawless` afterwords to generate the css files. Browse to `localhost/~projectname/mockup/dummy/iconset.html` to see a list of icons generated. 
+- `npx shut critical`: generates four files: `cr.general.css` and `cr.critical.css`, into `assets` folder (in addition to the cr.css). The general files are injected through `angular.json` into html, the critical files are added to html header (they are referenced in `placeholder.html`). This is to downsize the initial style file, and have better performance. The rules of which what gets placed in critical is very basic, any group of styles in any `mockup/less/*.less` file wrapped inside `/* CRITICAL BEGIN */` and `/* CRITICAL END */`. 
 
 
 
-> PS: Using less in components, is possible, remember to start with `@import "sh.vars.less"`; and avoid styles that need to be mirrored for RTL.
+> PS: Using less in components, is possible, remember to start with `@import "sh.vars.less"`; 
 
 Notes:
 
-- `all.less` and `all.rtl.less` in */mockup/less* are auto generated by gulp tasks, do not update directly
+- `all.less` in */mockup/less* are auto generated by the shut tasks, do not update directly
 - icons rely on files generated by icomoon app: https://icomoon.io/app
