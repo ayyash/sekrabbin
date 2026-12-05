@@ -17,7 +17,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ayyash/gulpbin.git"
+    "url": "git+https://github.com/ayyash/sekrabbin.git"
   },
   "keywords": [
     "shut"
@@ -25,9 +25,9 @@
   "author": "Ayyash",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/ayyash/gulpbin/issues"
+    "url": "https://github.com/ayyash/sekrabbin/issues"
   },
-  "homepage": "https://github.com/ayyash/gulpbin#readme",
+  "homepage": "https://github.com/ayyash/sekrabbin#readme",
   "engines": {
     "node": ">=16.7"
   }
